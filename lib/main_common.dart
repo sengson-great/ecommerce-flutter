@@ -14,6 +14,20 @@ void mainCommon(AppEnvironment environment) {
   );
 }
 
+class NoStretchScrollBehavior extends ScrollBehavior {
+  const NoStretchScrollBehavior();
+
+  @override
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
+    return child;
+  }
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return const ClampingScrollPhysics();
+  }
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -25,6 +39,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: env.displayName,
       debugShowCheckedModeBanner: false,
+      scrollBehavior: const NoStretchScrollBehavior(),
       theme: ThemeData(
         useMaterial3: true,
         colorSchemeSeed: env.primaryColor,

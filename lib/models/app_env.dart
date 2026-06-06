@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 enum AppEnvironment {
   dev,
@@ -22,6 +23,9 @@ enum AppEnvironment {
   }
 
   static AppEnvironment get current {
+    if (appFlavor != null && appFlavor!.isNotEmpty) {
+      return fromString(appFlavor);
+    }
     const env = String.fromEnvironment('APP_ENV');
     if (env.isNotEmpty) {
       return fromString(env);
